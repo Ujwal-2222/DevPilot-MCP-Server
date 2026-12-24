@@ -1,11 +1,10 @@
 from mcp.server.fastmcp import FastMCP
+
 from app.tools.github_tools import register_github_tools
+from app.tools.commit_tools import register_commit_tools
 
-# Initialize MCP server
+
 mcp = FastMCP("DevPilot")
-
-# Register GitHub tools
-register_github_tools(mcp)
 
 
 @mcp.tool()
@@ -18,6 +17,11 @@ def health_check() -> dict:
         "version": "1.0.0",
         "message": "DevPilot MCP Server is running successfully"
     }
+
+
+# Register all MCP tools
+register_github_tools(mcp)
+register_commit_tools(mcp)
 
 
 if __name__ == "__main__":

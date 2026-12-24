@@ -1,10 +1,11 @@
-import asyncio
+﻿import asyncio
 import sys
 sys.stdout.reconfigure(encoding="utf-8")
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 TEST_CASES = [
+    ('get_repository_health', {'owner': 'Ujwal-2222', 'repo': 'DevPilot-MCP-Server'}),
         ("get_pull_requests", {"owner": "microsoft", "repo": "vscode", "state": "all", "limit": 3}),
     ("health_check", {}),
     (

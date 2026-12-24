@@ -1,3 +1,4 @@
+﻿from app.tools.health_tools import register_health_tools
 from mcp.server.fastmcp import FastMCP
 
 from app.tools.github_tools import register_github_tools
@@ -30,6 +31,7 @@ register_language_tools(mcp)
 register_contributor_tools(mcp)
 register_issue_tools(mcp)
 register_pull_request_tools(mcp)
+register_health_tools(mcp)
 
 
 if __name__ == "__main__":

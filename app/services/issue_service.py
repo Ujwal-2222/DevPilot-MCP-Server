@@ -1,11 +1,12 @@
 import re
 
-import httpx
+from app.services.github_client import GitHubClient
 
 
 class IssueService:
 
-    BASE_URL = "https://api.github.com"
+    def __init__(self):
+        self.client = GitHubClient()
 
     async def get_open_issues(
         self,
@@ -23,97 +24,62 @@ class IssueService:
         if not 1 <= limit <= 50:
             raise ValueError("Limit must be between 1 and 50")
 
-        url = f"{self.BASE_URL}/repos/{owner}/{repo}/issues"
-
-        headers = {
-            "Accept": "application/vnd.github+json"
-        }
-
         issues = []
         page = 1
 
-        try:
-            async with httpx.AsyncClient(
-                timeout=15.0,
-                follow_redirects=True
-            ) as client:
+        while len(issues) < limit:
 
-                while len(issues) < limit:
+            params = {
+                "state": "open",
+                "sort": "created",
+                "direction": "desc",
+                "per_page": 50,
+                "page": page
+            }
 
-                    params = {
-                        "state": "open",
-                        "sort": "created",
-                        "direction": "desc",
-                        "per_page": 50,
-                        "page": page
-                    }
+            response = await self.client.get(
+                f"/repos/{owner}/{repo}/issues",
+                params=params
+            )
 
-                    response = await client.get(
-                        url,
-                        headers=headers,
-                        params=params
-                    )
+            data = response.json()
 
-                    if response.status_code == 404:
-                        raise ValueError(
-                            "Repository not found or private"
-                        )
+            for item in data:
 
-                    if response.status_code in (403, 429):
-                        raise ValueError(
-                            "GitHub access denied or rate limit reached"
-                        )
+                if "pull_request" in item:
+                    continue
 
-                    response.raise_for_status()
+                issues.append({
+                    "issue_number": item["number"],
+                    "title": item["title"],
+                    "description": (item.get("body") or "")[:500],
+                    "state": item["state"],
+                    "created_by": (
+                        item.get("user") or {}
+                    ).get("login"),
+                    "assignees": [
+                        user["login"]
+                        for user in item.get("assignees") or []
+                    ],
+                    "labels": [
+                        label["name"]
+                        for label in item.get("labels") or []
+                    ],
+                    "comments": item["comments"],
+                    "created_at": item["created_at"],
+                    "url": item["html_url"]
+                })
 
-                    data = response.json()
+                if len(issues) >= limit:
+                    break
 
-                    for item in data:
+            if "next" not in response.links:
+                break
 
-                        if "pull_request" in item:
-                            continue
+            page += 1
 
-                        issues.append({
-                            "issue_number": item["number"],
-                            "title": item["title"],
-                            "description": (item.get("body") or "")[:500],
-                            "state": item["state"],
-                            "created_by": (
-                                item.get("user") or {}
-                            ).get("login"),
-                            "assignees": [
-                                user["login"]
-                                for user in item.get("assignees", [])
-                            ],
-                            "labels": [
-                                label["name"]
-                                for label in item.get("labels", [])
-                            ],
-                            "comments": item["comments"],
-                            "created_at": item["created_at"],
-                            "url": item["html_url"]
-                        })
-
-                        if len(issues) >= limit:
-                            break
-
-                    if "next" not in response.links:
-                        break
-
-                    page += 1
-
-                return {
-                    "repository": f"{owner}/{repo}",
-                    "issues_returned": len(issues),
-                    "issues": issues
-                }
-
-        except httpx.TimeoutException as exc:
-            raise RuntimeError(
-                "GitHub request timed out"
-            ) from exc
-
-        except httpx.HTTPError as exc:
-            raise RuntimeError(
-                "Failed to retrieve GitHub issues"
-            ) from exc
+        return {
+            "repository": f"{owner}/{repo}",
+            "issues_returned": len(issues),
+            "issues": issues
+        }

@@ -1,11 +1,12 @@
 import re
 
-import httpx
+from app.services.github_client import GitHubClient
 
 
 class ContributorService:
 
-    BASE_URL = "https://api.github.com"
+    def __init__(self):
+        self.client = GitHubClient()
 
     async def get_contributors(
         self,
@@ -21,75 +22,38 @@ class ContributorService:
             raise ValueError("Invalid repository name")
 
         if not 1 <= limit <= 100:
-            raise ValueError("Limit must be between 1 and 100")
+            raise ValueError(
+                "Limit must be between 1 and 100"
+            )
 
-        url = f"{self.BASE_URL}/repos/{owner}/{repo}/contributors"
+        response = await self.client.get(
+            f"/repos/{owner}/{repo}/contributors",
+            params={"per_page": limit}
+        )
 
-        headers = {
-            "Accept": "application/vnd.github+json"
+        data = (
+            [] if response.status_code == 204
+            else response.json()
+        )
+
+        contributors = []
+
+        for rank, item in enumerate(data, start=1):
+
+            contributors.append({
+                "rank": rank,
+                "username": item.get("login"),
+                "contributions": item["contributions"],
+                "account_type": item.get("type"),
+                "profile_url": item.get("html_url")
+            })
+
+        return {
+            "repository": f"{owner}/{repo}",
+            "contributors_returned": len(contributors),
+            "top_contributor": (
+                contributors[0]["username"]
+                if contributors else None
+            ),
+            "contributors": contributors
         }
-
-        params = {
-            "per_page": limit
-        }
-
-        try:
-            async with httpx.AsyncClient(
-                timeout=15.0,
-                follow_redirects=True
-            ) as client:
-
-                response = await client.get(
-                    url,
-                    headers=headers,
-                    params=params
-                )
-
-                if response.status_code == 404:
-                    raise ValueError(
-                        "Repository not found or private"
-                    )
-
-                if response.status_code in (403, 429):
-                    raise ValueError(
-                        "GitHub access denied or rate limit reached"
-                    )
-
-                response.raise_for_status()
-
-                data = (
-                    [] if response.status_code == 204
-                    else response.json()
-                )
-
-                contributors = []
-
-                for rank, item in enumerate(data, start=1):
-
-                    contributors.append({
-                        "rank": rank,
-                        "username": item.get("login"),
-                        "contributions": item["contributions"],
-                        "account_type": item.get("type"),
-                        "profile_url": item.get("html_url")
-                    })
-
-                return {
-                    "repository": f"{owner}/{repo}",
-                    "contributors_returned": len(contributors),
-                    "top_contributor": (
-                        contributors[0]["username"]
-                        if contributors else None
-                    ),
-                    "contributors": contributors
-                }
-
-        except httpx.TimeoutException as exc:
-            raise RuntimeError(
-                "GitHub request timed out"
-            ) from exc
-
-        except httpx.HTTPError as exc:
-            raise RuntimeError(
-                "Failed to retrieve contributors"
-            ) from exc

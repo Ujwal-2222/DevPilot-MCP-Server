@@ -1,4 +1,5 @@
-﻿from app.tools.health_tools import register_health_tools
+﻿from app.tools.code_quality_tools import register_code_quality_tools
+from app.tools.health_tools import register_health_tools
 from mcp.server.fastmcp import FastMCP
 
 from app.tools.github_tools import register_github_tools
@@ -32,7 +33,9 @@ register_contributor_tools(mcp)
 register_issue_tools(mcp)
 register_pull_request_tools(mcp)
 register_health_tools(mcp)
+register_code_quality_tools(mcp)
 
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
+

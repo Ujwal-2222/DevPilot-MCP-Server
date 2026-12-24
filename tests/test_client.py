@@ -5,6 +5,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 TEST_CASES = [
+        ("get_pull_requests", {"owner": "microsoft", "repo": "vscode", "state": "all", "limit": 3}),
     ("health_check", {}),
     (
         "get_repository_info",

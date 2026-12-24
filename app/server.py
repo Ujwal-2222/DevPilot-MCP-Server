@@ -5,6 +5,7 @@ from app.tools.commit_tools import register_commit_tools
 from app.tools.language_tools import register_language_tools
 from app.tools.contributor_tools import register_contributor_tools
 from app.tools.issue_tools import register_issue_tools
+from app.tools.pull_request_tools import register_pull_request_tools
 
 
 mcp = FastMCP("DevPilot")
@@ -28,6 +29,7 @@ register_commit_tools(mcp)
 register_language_tools(mcp)
 register_contributor_tools(mcp)
 register_issue_tools(mcp)
+register_pull_request_tools(mcp)
 
 
 if __name__ == "__main__":

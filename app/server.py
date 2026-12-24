@@ -2,6 +2,7 @@ from mcp.server.fastmcp import FastMCP
 
 from app.tools.github_tools import register_github_tools
 from app.tools.commit_tools import register_commit_tools
+from app.tools.language_tools import register_language_tools
 
 
 mcp = FastMCP("DevPilot")
@@ -22,6 +23,7 @@ def health_check() -> dict:
 # Register all MCP tools
 register_github_tools(mcp)
 register_commit_tools(mcp)
+register_language_tools(mcp)
 
 
 if __name__ == "__main__":

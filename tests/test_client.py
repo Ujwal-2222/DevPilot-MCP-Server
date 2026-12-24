@@ -4,7 +4,6 @@ import sys
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
-
 TEST_CASES = [
     ("health_check", {}),
     (
@@ -22,9 +21,13 @@ TEST_CASES = [
             "repo": "DevPilot-MCP-Server",
             "limit": 5
         }
+    ),
+    (
+        "get_repository_languages",
+        {"owner": "microsoft", "repo": "vscode"}
     )
-]
 
+]
 
 async def main():
     server_params = StdioServerParameters(

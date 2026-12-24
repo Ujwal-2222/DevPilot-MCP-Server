@@ -4,6 +4,7 @@ from app.tools.github_tools import register_github_tools
 from app.tools.commit_tools import register_commit_tools
 from app.tools.language_tools import register_language_tools
 from app.tools.contributor_tools import register_contributor_tools
+from app.tools.issue_tools import register_issue_tools
 
 
 mcp = FastMCP("DevPilot")
@@ -26,6 +27,7 @@ register_github_tools(mcp)
 register_commit_tools(mcp)
 register_language_tools(mcp)
 register_contributor_tools(mcp)
+register_issue_tools(mcp)
 
 
 if __name__ == "__main__":

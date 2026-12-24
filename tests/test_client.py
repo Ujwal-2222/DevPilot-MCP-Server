@@ -1,6 +1,6 @@
 import asyncio
 import sys
-
+sys.stdout.reconfigure(encoding="utf-8")
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
@@ -32,6 +32,14 @@ TEST_CASES = [
             "owner": "microsoft",
             "repo": "vscode",
             "limit": 5
+        }
+    ),
+    (
+        "get_open_issues",
+        {
+            "owner": "microsoft",
+            "repo": "vscode",
+            "limit": 3
         }
     )
 ]

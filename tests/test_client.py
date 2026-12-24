@@ -25,8 +25,15 @@ TEST_CASES = [
     (
         "get_repository_languages",
         {"owner": "microsoft", "repo": "vscode"}
+    ),
+    (
+        "get_contributors",
+        {
+            "owner": "microsoft",
+            "repo": "vscode",
+            "limit": 5
+        }
     )
-
 ]
 
 async def main():

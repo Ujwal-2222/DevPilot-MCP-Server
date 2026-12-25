@@ -1,0 +1,43 @@
+services:
+
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DOCKER_ROOT_PASSWORD:?Missing root password}
+      MYSQL_DATABASE: devpilot_db
+      MYSQL_USER: devpilot_user
+      MYSQL_PASSWORD: ${DOCKER_DB_PASSWORD:?Missing database password}
+
+    volumes:
+      - devpilot_mysql_data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  devpilot:
+    build: .
+    image: devpilot-mcp:1.0
+
+    environment:
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      DB_NAME: devpilot_db
+      DB_USER: devpilot_user
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD:?Missing database password}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:?Missing GitHub token}
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+    stdin_open: true
+    tty: false
+
+volumes:
+  devpilot_mysql_data:

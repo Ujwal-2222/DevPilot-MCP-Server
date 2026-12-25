@@ -1,4 +1,5 @@
-﻿from pathlib import Path
+import os
+from pathlib import Path
 
 from dotenv import dotenv_values
 from sqlalchemy import create_engine, text
@@ -8,7 +9,10 @@ from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
 ENV_PATH = Path(__file__).resolve().parents[1] / ".env"
 
-config = dotenv_values(ENV_PATH, interpolate=False)
+config = {
+    **dotenv_values(ENV_PATH, interpolate=False),
+    **os.environ
+}
 
 
 DATABASE_URL = URL.create(

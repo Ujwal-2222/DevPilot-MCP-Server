@@ -5,6 +5,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 TEST_CASES = [
+    ('generate_repository_report', {'owner': 'Ujwal-2222', 'repo': 'DevPilot-MCP-Server'}),
     ('get_execution_analytics', {}),
     ('analyze_code_quality', {'owner': 'Ujwal-2222', 'repo': 'DevPilot-MCP-Server', 'file_path': 'app/utils/health_scorer.py'}),
     ('get_repository_health', {'owner': 'Ujwal-2222', 'repo': 'DevPilot-MCP-Server'}),
@@ -96,5 +97,6 @@ async def main():
 
 if __name__ == "__main__":
     asyncio.run(main())
+
 
 

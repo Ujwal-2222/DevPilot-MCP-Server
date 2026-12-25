@@ -1,3 +1,4 @@
+﻿from app.tools.analytics_tools import register_analytics_tools
 from app.utils.execution_logger import log_execution
 from app.tools.code_quality_tools import register_code_quality_tools
 from app.tools.health_tools import register_health_tools
@@ -36,8 +37,10 @@ register_issue_tools(mcp)
 register_pull_request_tools(mcp)
 register_health_tools(mcp)
 register_code_quality_tools(mcp)
+register_analytics_tools(mcp)
 
 
 if __name__ == "__main__":
     mcp.run(transport="stdio")
+
 

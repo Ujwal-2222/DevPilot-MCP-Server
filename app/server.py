@@ -1,4 +1,5 @@
-﻿from app.tools.code_quality_tools import register_code_quality_tools
+from app.utils.execution_logger import log_execution
+from app.tools.code_quality_tools import register_code_quality_tools
 from app.tools.health_tools import register_health_tools
 from mcp.server.fastmcp import FastMCP
 
@@ -14,6 +15,7 @@ mcp = FastMCP("DevPilot")
 
 
 @mcp.tool()
+@log_execution
 def health_check() -> dict:
     """Check whether the DevPilot MCP server is operational."""
 

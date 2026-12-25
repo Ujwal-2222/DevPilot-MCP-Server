@@ -23,6 +23,7 @@ pydantic-settings==2.16.4
 pydantic_core==2.50.5
 Pygments==2.21.1
 PyJWT==2.15.1
+PyMySQL==1.2.4
 python-dotenv==1.2.4
 python-multipart==0.0.37
 pywin32==312
@@ -30,6 +31,7 @@ referencing==0.37.0
 rich==15.0.0
 rpds-py==2026.9.1
 shellingham==1.5.4
+SQLAlchemy==2.1.10
 sse-starlette==4.0.1
 starlette==1.11.2
 typer==0.29.5

@@ -1,3 +1,4 @@
+from app.utils.execution_logger import log_execution
 from mcp.server.fastmcp import FastMCP
 from app.services.issue_service import IssueService
 
@@ -7,6 +8,7 @@ def register_issue_tools(mcp: FastMCP):
     issue_service = IssueService()
 
     @mcp.tool()
+    @log_execution
     async def get_open_issues(
         owner: str,
         repo: str,

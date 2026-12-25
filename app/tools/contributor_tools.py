@@ -1,3 +1,4 @@
+from app.utils.execution_logger import log_execution
 from mcp.server.fastmcp import FastMCP
 from app.services.contributor_service import ContributorService
 
@@ -7,6 +8,7 @@ def register_contributor_tools(mcp: FastMCP):
     contributor_service = ContributorService()
 
     @mcp.tool()
+    @log_execution
     async def get_contributors(
         owner: str,
         repo: str,

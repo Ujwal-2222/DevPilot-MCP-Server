@@ -6,6 +6,8 @@ DevPilot gives AI assistants **12 tools** for exploring GitHub repositories, rev
 
 Ask GitHub Copilot to assess a repository before you contribute, explain changes in recent commits or identify functions that deserve a closer review.
 
+[Technical guide](docs/DevPilot-Technical-Guide.md) · [PDF edition](docs/DevPilot-Technical-Guide.pdf)
+
 ## Try it in Copilot
 
 After [connecting DevPilot](#connect-to-vs-code), send this prompt in Agent mode.

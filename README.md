@@ -26,6 +26,33 @@ A December 2026 run against this repository returned the following results. Thes
 
 The score reflects repository indicators. For example, finding a test directory does not establish how much code the tests cover. Check the test results and coverage report separately.
 
+## Project gallery
+
+December 2026 snapshots. The server and intelligence report panels include cropped screenshots. The other panels summarize recorded output and workflow details. The Docker example predates the twelfth tool.
+
+[View CI runs](https://github.com/Ujwal-2222/DevPilot-MCP-Server/actions) · [Offline slideshow](docs/demo.html) (open the downloaded HTML locally with its screenshots folder).
+
+![Connect DevPilot to VS Code](docs/screenshots/mcp-server.png)
+
+<details>
+<summary>View seven more project panels</summary>
+
+![Explore microsoft/vscode](docs/screenshots/copilot-analysis.png)
+
+![Review repository health](docs/screenshots/intelligence-report.png)
+
+![Inspect a Python function](docs/screenshots/code-quality.png)
+
+![Compare tool execution times](docs/screenshots/execution-analytics.png)
+
+![Run DevPilot with Docker Compose](docs/screenshots/docker.png)
+
+![Check changes with GitHub Actions](docs/screenshots/github-actions.png)
+
+![Measure test coverage](docs/screenshots/test-coverage.png)
+
+</details>
+
 ## Architecture
 
 ```mermaid
